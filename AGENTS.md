@@ -14,15 +14,17 @@ Below, `source/` means `projects/holyiot-25008-enclosure/source/`.
 2. [SUBMITTING.md](SUBMITTING.md): the project contract.
 3. The doc for your task in the table below.
 
-## Task → read → proof before the PR
+## Task → read → focused proof
+
+On a fresh checkout, install dependencies with `npm ci`. For local agent checks, use the focused commands below. The required `validate` CI check runs the full test suite and catalogue validation for each PR.
 
 | Task | Read | Proof |
 |---|---|---|
-| Project metadata, READMEs, `bom.csv`, photos, build reports | [SUBMITTING.md](SUBMITTING.md) | `npm ci && npm test && npm run validate` |
-| `schema/` | [schema/README.md](schema/README.md) (public API, import rules), [SUBMITTING.md#contract](SUBMITTING.md#contract) | `npm test && npm run validate`. Erasable TypeScript only (Node type stripping, no build step). A contract change changes the platform API (`/api/v1/project.schema.json`) at the next bump. |
-| `scripts/`, `tests/` | [README.md#checks](README.md#checks) | `npm test && npm run validate` |
+| Project metadata, READMEs, `bom.csv`, photos, build reports | [SUBMITTING.md](SUBMITTING.md) | `npm run validate` |
+| `schema/` | [schema/README.md](schema/README.md) (public API, import rules), [SUBMITTING.md#contract](SUBMITTING.md#contract) | `node --test tests/validate.test.ts` and `npm run validate`. Erasable TypeScript only (Node type stripping, no build step). A contract change changes the platform API (`/api/v1/project.schema.json`) at the next bump. |
+| `scripts/`, `tests/` | [README.md#checks](README.md#checks) | Run the affected file in `tests/` with `node --test <file>` and run `npm run validate` |
 | Holyiot CAD (`source/cad/`) | [source/README.md](projects/holyiot-25008-enclosure/source/README.md) → [source/cad/README.md](projects/holyiot-25008-enclosure/source/cad/README.md) → [source/DESIGN.md](projects/holyiot-25008-enclosure/source/DESIGN.md); rules in [source/CONTRIBUTING.md](projects/holyiot-25008-enclosure/source/CONTRIBUTING.md) | From `source/cad/`: `uv run --python 3.12 verify.py` (must exit 0) and `uv run --python 3.12 test_cap_marking.py`; for batch or plate code also `test_cap_batch.py`, `test_bambu_project.py` and `check_motifs.py` the same way. CI runs none of these: paste the summary into the PR. |
-| `source/cad/catalog.json`, `cap_design.py`, `out/layout.json` | [source/cad/README.md#batch-workflow](projects/holyiot-25008-enclosure/source/cad/README.md#batch-workflow) | `pnpm sync:data` in `source/editor/`, then `npm test` (runs `tests/editor-data-parity.test.ts`). Chirp holds the app copies: `packages/shared-types/src/i18n/hen-cap-catalog.json` and `packages/shared-types/src/hen-cap.ts`. |
+| `source/cad/catalog.json`, `cap_design.py`, `out/layout.json` | [source/cad/README.md#batch-workflow](projects/holyiot-25008-enclosure/source/cad/README.md#batch-workflow) | `pnpm sync:data` in `source/editor/`, then `node --test tests/editor-data-parity.test.ts` from the repository root. Chirp holds the app copies: `packages/shared-types/src/i18n/hen-cap-catalog.json` and `packages/shared-types/src/hen-cap.ts`. |
 | Cap editor (`source/editor/`) | [source/editor/README.md](projects/holyiot-25008-enclosure/source/editor/README.md) | Reference prototype only. Editor changes go to chirp `packages/real-chicken-ui/src/cap-editor/` (landed by Remeny-Farm/chirp#2409). The default `CHIRP_DIR` (`../../chirp`) and the `tsconfig.json` paths predate the import and resolve inside `projects/holyiot-25008-enclosure/`: point both at your chirp checkout. |
 | Accessory proposal (`source/platform/`) | [source/platform/README.md](projects/holyiot-25008-enclosure/source/platform/README.md), [accessories.md](projects/holyiot-25008-enclosure/source/platform/accessories.md) | Proposal only, nothing printed. |
 | New physical evidence | [source/CONTRIBUTING.md#recording-physical-evidence](projects/holyiot-25008-enclosure/source/CONTRIBUTING.md#recording-physical-evidence) | A new dated note in `source/docs/lab/`, listed in `project.json` `files` as `evidence` like the existing notes. |
