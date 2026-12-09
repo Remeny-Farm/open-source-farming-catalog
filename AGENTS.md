@@ -43,7 +43,7 @@ Every path in a `project.json` `files` list carries its sha256, and `npm run val
 - Each project's `README.en.md` and `README.hu.md` say the same; localized `project.json` fields carry both `hu` and `en`.
 - English only: this file, `SUBMITTING.md`, `REVIEW.md`, `schema/`, `scripts/`, `tests/`, and everything under `source/` (its CONTRIBUTING.md, Style).
 - Issue and PR templates are bilingual inline.
-- No check enforces any of this: the reviewer does.
+- The schema requires nonempty `hu` and `en` values for localized fields. Validation requires both project READMEs to contain text at the `built` and `field-tested` stages. Reviewers check the language, structure and meaning of the translations.
 
 ## Conflict rules
 
