@@ -177,7 +177,7 @@ Full rationale, tolerances and the slicer verification log are in
 
 ## Status
 
-**v1 is Revision C geometry.** It is machine-verified — 40 checks in
+**v1 is Revision D geometry.** It is machine-verified — 40 checks in
 `cad/verify.py`, all passing — but that is a claim about the model, not about
 a worn device:
 

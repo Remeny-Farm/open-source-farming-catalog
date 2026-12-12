@@ -2,6 +2,10 @@
 
 Dates follow the lab notes and commits in `source/`.
 
+## rev-d (label set 2026-12-12)
+
+- 2026-12-12: the release label is `rev-d` (owner decision 2026-12-06, issue #11). Revision D is the 2026-09-24 geometry change: the bearing faces and the lower flank of the O-ring groove became pure 50° cones, so none of the four parts needs slicer support (`source/DESIGN.md`, section on the bayonet). The bayonet itself is revision C; the later entries below (the 2026-10 cap plates and the rest-angle change) describe revision D bodies and caps, although they stay under the rev-c heading.
+
 ## rev-c (2026-09-10 onwards)
 
 - Thread replaced by a three-lug bayonet after revision B caps tore along the thread in print (`source/docs/lab/2026-09-10-thread-print-failure.md`).

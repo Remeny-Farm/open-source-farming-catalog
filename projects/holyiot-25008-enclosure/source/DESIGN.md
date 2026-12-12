@@ -5,7 +5,7 @@
 Parametric two-part enclosure for the Holyiot 25008 tag, generated from code in
 `cad/hen_tag_enclosure.py`.
 
-- **Status**: Revision C. Geometry generated, machine-verified, exported.
+- **Status**: Revision D. Geometry generated, machine-verified, exported.
   **The coupon pair has been printed once (dimensions good). Four per-hen
   caps printed on 2026-10-04 run on to the channel end walls at 55° and stay
   on when pulled (lab note 2026-10-09), and a body with the lugs turned 25°
