@@ -1,2 +1,2 @@
-# Every change is reviewed by the catalogue maintainer before it is merged.
+# The catalogue maintainer reviews every change before it is merged, except fleet `nit/*` fix PRs, which merge on green checks under `.ship/weight` `light`.
 * @godavid
