@@ -2,7 +2,7 @@
 
 ## Purpose & Status
 This document specifies the mechanical design criteria, material selection, sealing mechanisms, and PCB coating procedures for the active hen tag enclosure.
-- **Status**: Revision C (bayonet closure). Parametric CAD generated and
+- **Status**: Revision D (bayonet closure, introduced in revision C). Parametric CAD generated and
   machine-verified (40 checks in `../cad/verify.py`). **Revision A was printed
   and fitted on a Bambu Lab P1S; its thread mated on that pair, but later caps
   tore along it, so revision C replaced the thread with a bayonet. The bayonet
