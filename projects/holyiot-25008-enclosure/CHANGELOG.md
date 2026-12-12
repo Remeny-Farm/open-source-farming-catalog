@@ -4,7 +4,7 @@ Dates follow the lab notes and commits in `source/`.
 
 ## rev-d (label set 2026-12-12)
 
-- 2026-12-12: the release label is `rev-d` (owner decision 2026-12-06, issue #11). The geometry of the 2026-09-24 change (pure 50° cones on the bearing faces, board fit, bayonet) is revision D; the entries dated 2026-09-24 and later below describe revision D geometry, although they stay under the rev-c heading.
+- 2026-12-12: the release label is `rev-d` (owner decision 2026-12-06, issue #11). Revision D is the 2026-09-24 geometry change: the bearing faces and the lower flank of the O-ring groove became pure 50° cones, so none of the four parts needs slicer support (`source/DESIGN.md`, section on the bayonet). The bayonet itself is revision C; the later entries below (the 2026-10 cap plates and the rest-angle change) describe revision D bodies and caps, although they stay under the rev-c heading.
 
 ## rev-c (2026-09-10 onwards)
 
