@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { mkdtemp, rm, mkdir, writeFile, symlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { validateCatalog, webpDimensions, parseCsvLine, bomHeader } from '../scripts/lib/validate-catalog.ts';
+import { validateCatalog, webpDimensions, webpMetadata, parseCsvLine, bomHeader } from '../scripts/lib/validate-catalog.ts';
 
 function makeVp8(w: number, h: number): Buffer {
   const b = Buffer.alloc(34);
@@ -305,4 +305,56 @@ test('validateCatalog validates build reports filename, schema, and date match',
   await writeFile(join(buildsDir, '2026-05-01-build.json'), JSON.stringify(validBuild));
   res = await validateCatalog(root);
   assert.equal(res.errors.length, 0);
+}));
+
+test('webpMetadata finds EXIF and XMP chunks and VP8X flags, and passes clean files', () => {
+  assert.equal(webpMetadata(makeVp8(100, 100)), undefined);
+  assert.equal(webpMetadata(makeVp8x(100, 100)), undefined);
+  const exifFlag = makeVp8x(100, 100); exifFlag[20] = 0x08;
+  assert.equal(webpMetadata(exifFlag), 'the EXIF flag');
+  const xmpFlag = makeVp8x(100, 100); xmpFlag[20] = 0x04;
+  assert.equal(webpMetadata(xmpFlag), 'the XMP flag');
+  for (const [id, name] of [['EXIF', 'an EXIF chunk'], ['XMP ', 'an XMP chunk']]) {
+    const head = makeVp8(100, 100); head.writeUInt32LE(14, 16); // VP8 chunk of 14 bytes (34 - 20), then the metadata chunk
+    const extra = Buffer.alloc(12); extra.write(id, 0); extra.writeUInt32LE(4, 4);
+    assert.equal(webpMetadata(Buffer.concat([head, extra])), name);
+  }
+});
+
+test('validateCatalog rejects a photo that carries EXIF metadata', () => withCatalog(async root => {
+  const dir = await setupProject(root, 'sample-latch', baseProject({
+    photo: { src: 'photos/latch-1200.webp', width: 1200, height: 900, alt: { hu: 'A', en: 'A' } },
+  }));
+  await mkdir(join(dir, 'photos'), { recursive: true });
+  const hero = makeVp8x(1200, 900); hero[20] = 0x08;
+  await writeFile(join(dir, 'photos', 'latch-1200.webp'), hero);
+  await writeFile(join(dir, 'photos', 'latch-600.webp'), makeVp8(600, 450));
+  await writeFile(join(dir, 'photos', 'latch-1200.webp.json'), sidecar());
+  await writeFile(join(dir, 'photos', 'latch-600.webp.json'), sidecar());
+  let res = await validateCatalog(root);
+  assert.ok(res.errors.some(e => e.includes('photos/latch-1200.webp carries the EXIF flag')), res.errors.join('\n'));
+  await writeFile(join(dir, 'photos', 'latch-1200.webp'), makeVp8x(1200, 900));
+  res = await validateCatalog(root);
+  assert.equal(res.errors.length, 0, res.errors.join('\n'));
+}));
+
+test('validateCatalog checks that a licence path exists inside the project', () => withCatalog(async root => {
+  await setupProject(root, 'sample-latch', baseProject({ licenses: [{ path: 'LICENSE-missing', identifier: 'MIT' }, { identifier: 'CC-BY-SA-4.0' }] }));
+  let res = await validateCatalog(root);
+  assert.ok(res.errors.some(e => e.includes('licenses: path "LICENSE-missing" does not exist')), res.errors.join('\n'));
+  await rm(join(root, 'projects'), { recursive: true });
+  await mkdir(join(root, 'projects'));
+  await setupProject(root, 'sample-latch', baseProject({ licenses: [{ path: 'export', identifier: 'MIT' }, { identifier: 'CC-BY-SA-4.0' }] }));
+  res = await validateCatalog(root);
+  assert.equal(res.errors.length, 0, res.errors.join('\n'));
+}));
+
+test('validateCatalog checks that derivedFrom ids name catalogue projects', () => withCatalog(async root => {
+  await setupProject(root, 'sample-latch', baseProject({ derivedFrom: [{ id: 'no-such-project' }, { url: 'https://example.com/upstream' }] }));
+  let res = await validateCatalog(root);
+  assert.ok(res.errors.some(e => e.includes('derivedFrom: id "no-such-project" is not a catalogue project')), res.errors.join('\n'));
+  await setupProject(root, 'other-latch', baseProject({ id: 'other-latch', derivedFrom: [{ id: 'sample-latch' }] }));
+  await writeFile(join(root, 'projects', 'sample-latch', 'project.json'), JSON.stringify(baseProject()));
+  res = await validateCatalog(root);
+  assert.equal(res.errors.length, 0, res.errors.join('\n'));
 }));

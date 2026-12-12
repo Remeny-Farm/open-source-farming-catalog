@@ -20,6 +20,7 @@ export async function validateCatalog(root: string): Promise<CatalogResult> {
   const projects: Project[] = [];
   const projectsDir = join(root, 'projects');
   const dirs = (await readdir(projectsDir, { withFileTypes: true })).filter(e => e.isDirectory()).map(e => e.name).sort();
+  const lineage: Array<[string, string]> = [];
   for (const dir of dirs) {
     const base = join(projectsDir, dir);
     const fail: Fail = message => errors.push(`${dir}: ${message}`);
@@ -33,6 +34,15 @@ export async function validateCatalog(root: string): Promise<CatalogResult> {
     }
     const project = parsed.data;
     if (project.id !== dir) fail(`id "${project.id}" must equal the directory name`);
+    // INVARIANT: a licence path points at something inside the project, and a lineage id names a catalogue project,
+    // so a wrong licence or lineage claim cannot pass validation.
+    for (const license of project.licenses) {
+      if (!license.path) continue;
+      const problem = await containment(base, license.path);
+      if (problem === 'missing') fail(`licenses: path "${license.path}" does not exist inside projects/<id>/`);
+      else if (problem === 'outside') fail(`licenses: path "${license.path}" resolves outside projects/<id>/`);
+    }
+    for (const parent of project.derivedFrom ?? []) if (parent.id) lineage.push([dir, parent.id]);
     for (const file of project.files ?? []) {
       const info = await fileInfo(join(base, file.path));
       if (!info) { fail(`files: ${file.path} is missing`); continue; }
@@ -51,6 +61,7 @@ export async function validateCatalog(root: string): Promise<CatalogResult> {
     projects.push(project);
   }
   if (new Set(projects.map(p => p.id)).size !== projects.length) errors.push('duplicate project ids');
+  for (const [dir, id] of lineage) if (!dirs.includes(id)) errors.push(`${dir}: derivedFrom: id "${id}" is not a catalogue project`);
   return { projects, errors };
 }
 
@@ -73,11 +84,38 @@ async function checkPhoto(base: string, label: string, photo: Photo, fail: Fail)
   if (!hero) { fail(`${label}: ${photo.src} is missing or not a WebP file`); return; }
   if (hero.width !== photo.width || hero.height !== photo.height) fail(`${label}: ${photo.src} is ${hero.width}x${hero.height}, project.json says ${photo.width}x${photo.height}`);
   await checkSidecar(base, label, photo.src, fail);
+  await checkPhotoMetadata(base, label, photo.src, fail);
   const thumbSrc = photo.src.slice(0, -heroSuffix.length) + thumbSuffix;
   const thumb = await readWebp(join(base, thumbSrc));
   if (!thumb) fail(`${label}: ${thumbSrc} is missing`);
   else if (thumb.width * 2 !== hero.width || thumb.height * 2 !== hero.height) fail(`${label}: ${thumbSrc} is ${thumb.width}x${thumb.height}, expected half of ${hero.width}x${hero.height}`);
   await checkSidecar(base, label, thumbSrc, fail);
+  if (thumb) await checkPhotoMetadata(base, label, thumbSrc, fail);
+}
+
+// INVARIANT: a served photo carries no EXIF or XMP block (location and device data stay out of the public
+// catalogue; npm run photo strips them), so an image added by hand cannot leak them.
+async function checkPhotoMetadata(base: string, label: string, src: string, fail: Fail): Promise<void> {
+  let found: string | undefined;
+  try { found = webpMetadata(await readFile(join(base, src))); } catch { return; }
+  if (found) fail(`${label}: ${src} carries ${found}; strip photo metadata (npm run photo)`);
+}
+
+// Walks the RIFF chunks and the VP8X flags; names the first metadata it finds.
+export function webpMetadata(buf: Uint8Array): string | undefined {
+  const view = Buffer.from(buf.buffer, buf.byteOffset, buf.byteLength);
+  if (view.length < 12 || view.toString('ascii', 0, 4) !== 'RIFF' || view.toString('ascii', 8, 12) !== 'WEBP') return undefined;
+  for (let pos = 12; pos + 8 <= view.length;) {
+    const id = view.toString('ascii', pos, pos + 4);
+    const size = view.readUInt32LE(pos + 4);
+    if (id === 'EXIF' || id === 'XMP ') return `an ${id.trim()} chunk`;
+    if (id === 'VP8X' && pos + 9 <= view.length) {
+      if (view[pos + 8] & 0x08) return 'the EXIF flag';
+      if (view[pos + 8] & 0x04) return 'the XMP flag';
+    }
+    pos += 8 + size + (size & 1);
+  }
+  return undefined;
 }
 
 // Each served photo needs a <file>.json sidecar saying where the photo came from (npm run photo writes it).
@@ -155,11 +193,17 @@ async function checkBomSource(base: string, row: number, source: string, fail: F
   if (!value || value.startsWith('https://')) return;
   if (value.startsWith('/')) { fail(`bom.csv row ${row}: source "${value}" must be a path relative to projects/<id>/`); return; }
   if (value.split('/').includes('..')) { fail(`bom.csv row ${row}: source "${value}" must not contain ".."`); return; }
+  const problem = await containment(base, value);
+  if (problem === 'missing') fail(`bom.csv row ${row}: source "${value}" does not exist inside projects/<id>/`);
+  else if (problem === 'outside') fail(`bom.csv row ${row}: source "${value}" resolves outside projects/<id>/`);
+}
+
+async function containment(base: string, value: string): Promise<'missing' | 'outside' | undefined> {
   let target: string;
   try { target = await realpath(join(base, value)); }
-  catch { fail(`bom.csv row ${row}: source "${value}" does not exist inside projects/<id>/`); return; }
+  catch { return 'missing'; }
   const realBase = await realpath(base);
-  if (target !== realBase && !target.startsWith(realBase + sep)) fail(`bom.csv row ${row}: source "${value}" resolves outside projects/<id>/`);
+  return target !== realBase && !target.startsWith(realBase + sep) ? 'outside' : undefined;
 }
 
 async function checkBuilds(base: string, fail: Fail): Promise<void> {
