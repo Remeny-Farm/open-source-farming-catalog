@@ -16,6 +16,9 @@ import hashlib
 import json
 from pathlib import Path
 
+# INVARIANT: every filament in catalog.json is plain PETG (never carbon-fibre, conductive or
+# metal-filled: it detunes the antenna and can short the cell). Enforced by
+# tests/holyiot-filament-safety.test.ts; docs/requirements.md section 1.
 CATALOG_PATH = Path(__file__).parent / "catalog.json"
 CATALOG_SCHEMA = "hen-cap-catalog/2"
 HASH_VERSION = 2
