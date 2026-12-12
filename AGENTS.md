@@ -52,14 +52,14 @@ Every path in a `project.json` `files` list carries its sha256, and `npm run val
 - Code beats prose: `schema/project.ts` over SUBMITTING.md; `scripts/lib/validate-catalog.ts` over README.md and SUBMITTING.md; `source/cad/*.py` over DESIGN.md and the READMEs on what the model does.
 - A dated lab note beats DESIGN.md and the READMEs on what was printed or measured; the newest note on the same subject wins.
 - Root docs: when an English file and its `*.hu.md` mirror disagree, the English file is the source; fix the mirror in the same PR.
-- An open owner decision beats any doc wording: do not "fix" text that an open issue covers (revision label: issue #11).
+- An open owner decision beats any doc wording: do not "fix" text that an open issue covers.
 - Inside `source/`, "this repository" means the archived Remeny-Farm/hen-tag-enclosure. Its rules ([source/CONTRIBUTING.md](projects/holyiot-25008-enclosure/source/CONTRIBUTING.md)) apply to `source/`; landing follows this file.
 
 ## Vocabulary
 
 - catalogue: this repo. platform: the private Remeny-Farm/opensource.remeny.farm. sites: opensource.remeny.farm (HU), opensource.mootopia.wtf (EN).
 - `holyiot-25008-enclosure` = "Hen Tag Enclosure" = the archived Remeny-Farm/hen-tag-enclosure, imported under `source/`. Holyiot 25008 is the BLE module inside it.
-- Revision A/B/C/D: geometry revisions in DESIGN.md and the lab notes. `"version": "rev-c"` in `project.json` is the release label. Whether the current geometry is C or D is open ([issue #11](https://github.com/Remeny-Farm/open-source-farming-catalog/issues/11)).
+- Revision A/B/C/D: geometry revisions in DESIGN.md and the lab notes. `"version": "rev-d"` in `project.json` is the release label: the current geometry is revision D (owner decision 2026-12-06, [issue #11](https://github.com/Remeny-Farm/open-source-farming-catalog/issues/11)).
 - chirp: the farm app monorepo (`@chirpcoop/*` packages). Tyutyu: its mobile app. patron: a person who sponsors a hen and designs its cap. Golden Grain: the app currency.
 - stage: `concept | prototype | built | field-tested`. UNVERIFIED: not physically confirmed.
 
@@ -100,8 +100,8 @@ Ranked by cost.
 **Instead:** rerun the generator, or `pnpm sync:data`.
 
 ### ❌ Rename a revision or change `version`
-**Why:** the C vs D label is an open owner decision.
-**Instead:** cite [issue #11](https://github.com/Remeny-Farm/open-source-farming-catalog/issues/11) and leave the wording.
+**Why:** the owner set revision D as the current label on 2026-12-06 ([issue #11](https://github.com/Remeny-Farm/open-source-farming-catalog/issues/11)), and a release tag `<id>/<version>` must equal `version`.
+**Instead:** change the label only on the owner's word.
 
 ### ❌ Upgrade an UNVERIFIED claim (fit, mass, seal, stage) to a fact
 **Why:** `stage` and `limitations` are published safety claims about a device a live animal wears.
@@ -146,4 +146,5 @@ There is no ADR directory; this list is the decision index. Reopen a decision on
 - Cap face: no variable layer height (2026-10-04, [source/DESIGN.md#print-settings](projects/holyiot-25008-enclosure/source/DESIGN.md#print-settings)).
 - Holyiot source: imported with full history from the archived Remeny-Farm/hen-tag-enclosure on 2026-09-26. Its design decisions are [source/DESIGN.md#design-decisions](projects/holyiot-25008-enclosure/source/DESIGN.md#design-decisions) 1–10.
 - Cap editor: the live editor is chirp `packages/real-chicken-ui/src/cap-editor/` (Remeny-Farm/chirp#2409); `source/editor/` is the reference prototype.
-- Open, not settled: the revision label C vs D ([issue #11](https://github.com/Remeny-Farm/open-source-farming-catalog/issues/11)); whether 10 g is a hard welfare limit or an aspiration ([source/DESIGN.md#open-questions--next-steps](projects/holyiot-25008-enclosure/source/DESIGN.md#open-questions--next-steps), item 4).
+- Revision label (2026-12-06, [issue #11](https://github.com/Remeny-Farm/open-source-farming-catalog/issues/11)): the current geometry is revision D, `version` is `rev-d`.
+- Open, not settled: whether 10 g is a hard welfare limit or an aspiration ([source/DESIGN.md#open-questions--next-steps](projects/holyiot-25008-enclosure/source/DESIGN.md#open-questions--next-steps), item 4).

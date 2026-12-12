@@ -2,6 +2,10 @@
 
 Dates follow the lab notes and commits in `source/`.
 
+## rev-d (label set 2026-12-12)
+
+- 2026-12-12: the release label is `rev-d` (owner decision 2026-12-06, issue #11). The geometry of the 2026-09-24 change (pure 50° cones on the bearing faces, board fit, bayonet) is revision D; the entries dated 2026-09-24 and later below describe revision D geometry, although they stay under the rev-c heading.
+
 ## rev-c (2026-09-10 onwards)
 
 - Thread replaced by a three-lug bayonet after revision B caps tore along the thread in print (`source/docs/lab/2026-09-10-thread-print-failure.md`).

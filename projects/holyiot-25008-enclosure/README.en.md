@@ -4,7 +4,7 @@ Two-part transparent PETG enclosure for the Holyiot 25008 BLE module (Nordic nRF
 
 ## State
 
-- **Revision C.** Geometry generated from parametric [build123d](https://build123d.readthedocs.io/) source, machine-verified and exported as STEP and STL.
+- **Revision D.** Geometry generated from parametric [build123d](https://build123d.readthedocs.io/) source, machine-verified and exported as STEP and STL.
 - The revision C fit coupons (body and cap) have been printed once; dimensions were good.
 - The four-cap per-hen test plate of 2026-10-04 was printed and accepted on 2026-10-12, and its caps fitted to bodies (2026-10-12 lab note).
 - A body with the lugs turned 25° was printed on 2026-10-12; a test cap screwed onto it stops with its number at 6 o'clock (2026-10-09 lab note).

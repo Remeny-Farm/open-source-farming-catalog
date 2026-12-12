@@ -4,7 +4,7 @@ Kétrészes, átlátszó PETG tok a Holyiot 25008 BLE modulhoz (Nordic nRF54L15,
 
 ## Állapot
 
-- **C revízió.** A geometria parametrikus [build123d](https://build123d.readthedocs.io/) forrásból készül, gépi ellenőrzéssel, STEP és STL exporttal.
+- **D revízió.** A geometria parametrikus [build123d](https://build123d.readthedocs.io/) forrásból készül, gépi ellenőrzéssel, STEP és STL exporttal.
 - A C revízió illesztési próbadarabjait (ház és kupak) egyszer kinyomtattuk; a méretek jók.
 - A 2026-10-04-i négykupagos, tyúkonkénti próbanyomtatást 2026-10-12-n kinyomtattuk és elfogadtuk, a kupakok a házakra illeszkedtek (2026-10-12-i laborjegyzet).
 - A 25°-kal elfordított körmű házat 2026-10-12-én nyomtattuk; a rácsavart próbakupak a számával 6 óra helyzetben áll meg (2026-10-09-i laborjegyzet).
