@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 
 // INVARIANT: an English file and its Hungarian mirror keep the same structure, so an edit to one side
 // cannot silently split them. Counts only: the translations themselves stay an editorial review.
@@ -28,7 +28,11 @@ const pairs: Array<[string, string]> = [
 ];
 
 for (const [en, hu] of pairs) {
-  test(`INVARIANT: ${en} and ${hu} have the same structure`, () => {
+  test(`INVARIANT: ${en} and ${hu} have the same structure`, t => {
+    // The READMEs are required only from stage built (SUBMITTING.md); validate checks that. A project with neither file has no pair.
+    const present = [en, hu].map(name => existsSync(new URL(name, root)));
+    if (!present[0] && !present[1]) { t.skip('no README pair'); return; }
+    assert.ok(present[0] && present[1], `${present[0] ? hu : en} is missing; ${en} and ${hu} come as a pair`);
     const a = shape(readFileSync(new URL(en, root), 'utf8'));
     const b = shape(readFileSync(new URL(hu, root), 'utf8'));
     assert.deepEqual(b, a, `${hu} differs from ${en} (## headings, table rows, list items); change both files in the same PR`);
