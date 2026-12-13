@@ -1,7 +1,7 @@
 name: Fix an existing design / Meglévő terv javítása
 description: Translation, corrected limitation, stage update with evidence, new file version or photo. / Fordítás, pontosított korlát, állapotfrissítés bizonyítékkal, új fájlverzió vagy fotó.
 title: "[fix] "
-labels: ["submission", "fix", "enhancement", "manual", "triaged"]
+labels: ["submission", "fix", "manual", "triaged"]
 body:
   - type: input
     id: project
