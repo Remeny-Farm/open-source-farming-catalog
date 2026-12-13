@@ -66,7 +66,7 @@ Every path in a `project.json` `files` list carries its sha256, and `npm run val
 ## Landing
 
 - Work on a branch and open a PR against `main`. A ruleset requires a PR for `main`.
-- Required check: `validate` (`npm ci`, `npm test`, `npm run validate`). It is strict, so the branch must be up to date with `main`. No approval and no `review-gate` check are required, and repo auto-merge is off.
+- Required check: `validate` (`npm ci`, `npm test`, `npm run validate`). It is strict, so the branch must be up to date with `main`. No approval and no `review-gate` check are required. Repo auto-merge is on (since 2026-12-12, owner decision 2026-12-13): a PR armed with `gh pr merge <n> --auto --squash` merges when `validate` is green, so arm only with the owner's license (next bullets).
 - Review: a fresh reviewer reads the diff and [REVIEW.md](REVIEW.md). PRs carry the owner's lane labels (`risk:*`, `reviewed:<model>@<effort>`, `review-round:N`, `owner-ok`).
 - Merge only with the owner's license (an owner-lane `/ship` or "merge <n>"), never with `gh pr merge --admin`.
 - Exception: `.ship/weight` is `light` (PR #34). The fleet `nit-keeper` lane merges its own `nit/*` fix PRs on green checks, with no per-PR owner license and no review round (godavid/boss record 246, Remeny-Farm/fleet ADR-0707). Every other PR still needs the owner.
