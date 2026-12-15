@@ -5,6 +5,7 @@ Dates follow the lab notes and commits in `source/`.
 ## rev-d (label set 2026-12-12)
 
 - 2026-12-12: the release label is `rev-d` (owner decision 2026-12-06, issue #11). Revision D is the 2026-09-24 geometry change: the bearing faces and the lower flank of the O-ring groove became pure 50° cones, so none of the four parts needs slicer support (`source/DESIGN.md`, section on the bayonet). The bayonet itself is revision C; the later entries below (the 2026-10 cap plates and the rest-angle change) describe revision D bodies and caps, although they stay under the rev-c heading.
+- 2026-12-15: the line above names only part of revision D. The same 2026-09-24 change (commit acd4278) also took the board geometry from the manufacturer STEP instead of caliper measurements (`source/DESIGN.md`, Status and the board section), and the 2026-09-29 and 2026-09-30 cap-plate entries below describe revision D caps too.
 
 ## rev-c (2026-09-10 onwards)
 
