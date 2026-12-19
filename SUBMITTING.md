@@ -16,7 +16,7 @@ Both require a GitHub account. Nothing else is accepted.
 - `id`: lowercase kebab-case, equal to the directory name `projects/<id>/`.
 - `title`, `description`, `limitations`, `photo.alt`: objects with non-empty `hu` and `en`.
 - `category`: `mechanical | electronics | firmware | mixed`.
-- `stage`: `concept | prototype | built | field-tested`. From `built` upwards `README.hu.md` and `README.en.md` are required.
+- `stage`: `concept | prototype | built | field-tested`. At `concept` and `prototype`, include both `README.hu.md` and `README.en.md` or neither. At `built` and `field-tested`, both files are required and must contain text.
 - `version`: required non-empty string, for example `0.1.0`, `rev-c` or `2026-09-23`. Build reports cite it as `projectVersion`; a release tag `<id>/<version>` must match it.
 - `topics` (at least one): `poultry | livestock | water | fencing | soil | tools | sensors | energy | storage`.
 - `requires` (at least one): `3d-printer | soldering | welding | woodworking | microcontroller-flashing | none`.
