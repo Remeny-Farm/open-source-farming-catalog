@@ -53,3 +53,14 @@ test('the schema checks reject a lost export and a foreign import', () => {
   assert.deepEqual(badImports("import { z } from 'zod';\nimport { x } from './build.ts';\n"), []);
   assert.deepEqual(badImports("import { readFile } from 'node:fs';\nimport y from '../scripts/lib/x.ts';\n"), ['node:fs', '../scripts/lib/x.ts']);
 });
+
+// A zod refine has no JSON Schema form: without the hand-written anyOf the served schema accepts
+// documents that validateProjects rejects (Remeny-Farm/opensource.remeny.farm#91).
+test('the JSON Schema carries the two cross-field rules of the contract', () => {
+  const schema = project.projectJsonSchema as unknown as {
+    anyOf?: unknown;
+    properties: { derivedFrom: { items: { anyOf?: unknown } } };
+  };
+  assert.deepEqual(schema.anyOf, [{ required: ['files'] }, { required: ['links'] }]);
+  assert.deepEqual(schema.properties.derivedFrom.items.anyOf, [{ required: ['id'] }, { required: ['url'] }]);
+});

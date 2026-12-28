@@ -52,9 +52,12 @@ export const projectSchema = z.object({
   photo: photoSchema.optional(),
   gallery: z.array(photoSchema).min(1).optional(),
   derivedFrom: z.array(z.object({ id: z.string().regex(idPattern).optional(), url: httpsUrl.optional(), note: localized.optional() }).strict()
-    .refine(d => d.id || d.url, 'derivedFrom needs an id or a url')).min(1).optional(),
+    .refine(d => d.id || d.url, 'derivedFrom needs an id or a url')
+    .meta({ anyOf: [{ required: ['id'] }, { required: ['url'] }] })).min(1).optional(),
   limitations: localized,
-}).strict().refine(p => p.files || p.links, 'A project needs served files or download links');
+}).strict().refine(p => p.files || p.links, 'A project needs served files or download links')
+  // A refine has no JSON Schema form, so each one repeats its rule in `.meta()` for the served schema.
+  .meta({ anyOf: [{ required: ['files'] }, { required: ['links'] }] });
 
 export type Project = z.infer<typeof projectSchema>;
 export type Photo = z.infer<typeof photoSchema>;
