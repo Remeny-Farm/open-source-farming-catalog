@@ -649,8 +649,8 @@
     {
       "id": "dashes",
       "name": {
-        "hu": "Loading",
-        "en": "Loading"
+        "hu": "Töltősáv",
+        "en": "Loading bar"
       },
       "pack": "vibe",
       "price_grain": 50
