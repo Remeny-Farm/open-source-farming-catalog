@@ -20,7 +20,7 @@ This document specifies the mechanical design criteria, material selection, seal
 
 ```
 +-----------------------------------------------------------------------------+
-| TWO-PART BAYONET-CAP ENCLOSURE, REV C    Assembled: 40.14 x 31.94 x 8.70 mm |
+| TWO-PART BAYONET-CAP ENCLOSURE, REV D    Assembled: 40.14 x 31.94 x 8.70 mm |
 +-----------------------------------------------------------------------------+
 |                            O31.94                                           |
 |              +------------------------------+   Transparent PETG cap        |

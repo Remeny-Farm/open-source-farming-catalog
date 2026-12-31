@@ -34,7 +34,7 @@
     { "path": "source/cad/verify.py", "sha256": "40ae08c6e7851c3311f8ba03ed4398a261895b65c8bbd6126cc70b26b43eff3f", "role": "source" },
     { "path": "source/README.md", "sha256": "6fc1a185b9deab6be4474c5030fd624f60c6c61141bba7ad70f0c798de64c746", "role": "documentation" },
     { "path": "source/DESIGN.md", "sha256": "5cdbfb33e502e05330f2156dc51f6208cf07344009388842eaf87484c7c6348c", "role": "documentation" },
-    { "path": "source/docs/requirements.md", "sha256": "8e0a138bce6265f34ef37b10a618d20c38f40671eeeac9e0d7a9062750ccfe26", "role": "documentation" },
+    { "path": "source/docs/requirements.md", "sha256": "d7aeaddbf6dfb1075273ff7f3fcc3e8f91643b5795243c31ff785ea2d9e098fc", "role": "documentation" },
     { "path": "source/cad/README.md", "sha256": "9b6943b1d381f1d8e8e7f90bd11414fc132e7a67031006e7270a1af3323453fc", "role": "documentation" },
     { "path": "source/docs/lab/2026-08-28-enclosure-board-measurements.md", "sha256": "3e96ea66f1097c2d11958c45999db62c381f73b13f08595b9cfbc3f3e2d29b26", "role": "evidence" },
     { "path": "source/docs/lab/2026-08-28-enclosure-print-trial.md", "sha256": "5f6f72452cbf9bbc037ccffa17a7c05e1695443dac6ee4a96bf2d4017d3e2bbb", "role": "evidence" },
