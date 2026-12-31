@@ -78,7 +78,7 @@ Ranked by cost.
 
 ### ❌ Push to `main`, merge with `gh pr merge --admin`, or push a tag
 **Why:** a direct push or an admin merge skips the PR rule and the required `validate` check (82e4b45 and 1b9851b reached `main` without a PR on 2026-10-26). A `<id>/<version>` tag publishes an immutable release.
-**Instead:** open a PR; the maintainer merges and cuts releases.
+**Instead:** open a PR; the owner merges it (except nit-keeper's own `nit/*` PRs, see Landing), and the maintainer cuts releases.
 
 ### ❌ Specify carbon-fibre, conductive or metal-filled filament for any part
 **Why:** it detunes the 2.4 GHz antenna and can short the coin cell on a live hen ([source/docs/requirements.md](projects/holyiot-25008-enclosure/source/docs/requirements.md), section 1).
@@ -148,4 +148,5 @@ There is no ADR directory; this list is the decision index. Reopen a decision on
 - Holyiot source: imported with full history from the archived Remeny-Farm/hen-tag-enclosure on 2026-09-26. Its design decisions are [source/DESIGN.md#design-decisions](projects/holyiot-25008-enclosure/source/DESIGN.md#design-decisions) 1–10.
 - Cap editor: the live editor is chirp `packages/real-chicken-ui/src/cap-editor/` (Remeny-Farm/chirp#2409); `source/editor/` is the reference prototype.
 - Revision label (2026-12-06, [issue #11](https://github.com/Remeny-Farm/open-source-farming-catalog/issues/11)): the current geometry is revision D, `version` is `rev-d`.
+- Weight class `light` (owner decision 2026-11-25, #34): the fleet `nit-keeper` lane merges its own `nit/*` PRs on green checks (see Landing).
 - Open, not settled: whether 10 g is a hard welfare limit or an aspiration ([source/DESIGN.md#open-questions--next-steps](projects/holyiot-25008-enclosure/source/DESIGN.md#open-questions--next-steps), item 4).
