@@ -163,7 +163,7 @@ async function checkBom(base: string, fail: Fail): Promise<void> {
   try {
     records = parse(text, {
       bom: true, // Excel's "CSV UTF-8" starts with a byte order mark
-      record_delimiter: ['\r\n', '\n'],
+      record_delimiter: ['\r\n', '\n', '\r'], // '\r' alone: Excel's "CSV (Macintosh)"
       skip_empty_lines: true,
       relax_column_count: true,
       on_record: (cells: string[]) => {

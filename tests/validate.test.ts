@@ -270,6 +270,10 @@ test('validateCatalog accepts a byte order mark, mixed line endings, and lines o
   await writeFile(join(dir, 'bom.csv'), `${bomHeader}\r\n   \nr1,1,hu,en,,note\n,,,,,\n`);
   res = await validateCatalog(root);
   assert.deepEqual(res.errors, ['sample-latch: bom.csv row 3: ref, qty, item_hu and item_en are required']);
+
+  await writeFile(join(dir, 'bom.csv'), `${bomHeader}\rr1,1,hu,en,,note\r,,,,,\r`);
+  res = await validateCatalog(root);
+  assert.deepEqual(res.errors, ['sample-latch: bom.csv row 3: ref, qty, item_hu and item_en are required']);
 }));
 
 test('validateCatalog rejects a bom.csv header with merged cells', () => withCatalog(async root => {
