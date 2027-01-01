@@ -2,7 +2,7 @@
 
 ![The open enclosure: the blue Holyiot 25008 board in the black base, the clear cap beside it, on a wooden table.](photos/holyiot-25008-enclosure-1200.webp)
 
-Two-part transparent PETG enclosure for the Holyiot 25008 BLE module (Nordic nRF54L15, ST LIS2DH12) with a CR2032 coin cell. It is the mechanical housing of the Remény Farm hen tag, worn by free-range laying hens on a figure-eight elastic harness through the enclosure's side tabs. The electronics and firmware are not part of this project.
+Two-part transparent PETG enclosure for the Holyiot 25008 BLE module (Nordic nRF54L15, ST LIS2DH12) with a CR2032 coin cell. It is the mechanical housing of the Remény Farm hen tag, designed to be worn by free-range laying hens on a figure-eight elastic harness through the enclosure's side tabs. The electronics and firmware are not part of this project.
 
 ## State
 

@@ -2,7 +2,7 @@
 
 # Open Source Farming
 
-**Gazdaságban használható eszközök, amelyeket magad is megépíthetsz: valódi fotók, letölthető fájlok, és egyenes válasz arra, mi nincs még bizonyítva.**
+**Gazdaságban használható eszközök, amelyeket magad is megépíthetsz: valódi fotók, letölthető fájlok és egyenes válasz arra, mi nincs még bizonyítva.**
 
 [Tervek böngészése](https://opensource.remeny.farm) · [Oszd meg a terved](https://github.com/Remeny-Farm/open-source-farming-catalog/issues/new?template=new-design.yml) · [Kérdezz](https://github.com/Remeny-Farm/open-source-farming-catalog/discussions) · [In English](README.md)
 
@@ -14,15 +14,15 @@
 
 </div>
 
-A jó gazdasági eszköz gyakran egyszer készül el, egyetlen udvarban, és soha senki nem írja le. Ez a katalógus leírja. Megkapod a fájlokat, az anyagjegyzéket, a valódi tárgy fotóit és a készítő által ismert korlátokat, így még az első alkatrész megvétele előtt eldöntheted, megéri-e megépíteni.
+A jó gazdasági eszköz gyakran egyszer készül el, egyetlen udvaron, és soha senki nem írja le. Ez a katalógus leírja. Megkapod a fájlokat, az anyagjegyzéket, a valódi tárgy fotóit és a készítő által ismert korlátokat, így még az első alkatrész megvétele előtt eldöntheted, megéri-e megépíteni.
 
 ## Megépíthető tervek
 
 | Terv | Mit kapsz |
 |---|---|
-| <img src="projects/diy-rtk-gnss-survey-pole/photos/diy-rtk-gnss-survey-pole-600.webp" width="300" alt="A szerző függőlegesen tartja a kb. 2 méteres farudat egy száraz, dombos legelőn; a rúd tetején az antenna, középen a telefon és a vevő doboza."> | **[Saját összeállítású RTK GNSS mérőrúd](projects/diy-rtk-gnss-survey-pole/README.hu.md)**<br>Pontok bemérése a terepen RTK-korrekcióval, saját bázisállomás nélkül. Az alkatrészek kb. 250 euróba kerülnek, telefon nélkül.<br><br>`field-tested` Egy terepnap, öt illesztőpont. Ismert koordinátájú alapponton nem ellenőrizték.<br><br>Ez kell hozzá: simpleRTK2B készlet, Android-telefon, mobilnet |
-| <img src="projects/holyiot-25008-enclosure/photos/holyiot-25008-enclosure-600.webp" width="300" alt="A nyitott tok: a fekete alsó részben a kék Holyiot 25008 panel, mellette az átlátszó kupak, fa asztalon."> | **[Tyúkjelölő tok a Holyiot 25008 modulhoz](projects/holyiot-25008-enclosure/README.hu.md)**<br>Elfordítással záródó tok egy Bluetooth-szenzorhoz és egy gombelemhez, tojótyúkokra tervezve. A parametrikus CAD-et átalakíthatod.<br><br>`built` Az alkatrészeket kinyomtattuk és összeillesztettük. A tömítés nincs tesztelve, és tyúk még nem viselte.<br><br>Ez kell hozzá: 3D nyomtató, PETG |
-| <img src="projects/tin-can-cigarette-butt-collector/photos/tin-can-cigarette-butt-collector-600.webp" width="300" alt="A csikkgyűjtő rozsdás konzervdobozon, fekete nyomtatott tetővel és cigarettajellel, fa oszlopra szerelve a szabadban."> | **[Konzervdobozos csikkgyűjtő](projects/tin-can-cigarette-butt-collector/README.hu.md)**<br>Egy nyomtatott tető kültéri csikkgyűjtővé alakítja az üres konzervdobozt. A csikk fémbe esik, nem műanyagba.<br><br>`field-tested` Kültéri használatban a Remény Farmon. Az elhasználódást nem mértük.<br><br>Ez kell hozzá: 3D nyomtató, konzervdoboz |
+| <img src="projects/diy-rtk-gnss-survey-pole/photos/diy-rtk-gnss-survey-pole-600.webp" width="300" alt="A szerző függőlegesen tartja a kb. 2 méteres farudat egy száraz, dombos legelőn; a rúd tetején az antenna, középen a telefon és a vevő doboza."> | **[Saját összeállítású RTK GNSS mérőrúd](projects/diy-rtk-gnss-survey-pole/README.hu.md)**<br>Pontok bemérése a terepen RTK-korrekcióval, saját bázisállomás nélkül. Az alkatrészek kb. 250 euróba kerülnek, telefon nélkül.<br><br>`field-tested` Egy terepnap, öt illesztőpont. Ismert koordinátájú alapponton nem ellenőrizték. Légvezeték közelében ne használd.<br><br>Ez kell hozzá: simpleRTK2B készlet, farúd, Android-telefon mobilnettel, és egy windowsos gép, ha a vevő firmware-e régi |
+| <img src="projects/holyiot-25008-enclosure/photos/holyiot-25008-enclosure-600.webp" width="300" alt="A nyitott tok: a fekete alsó részben a kék Holyiot 25008 panel, mellette az átlátszó kupak, fa asztalon."> | **[Tyúkjelölő tok a Holyiot 25008 modulhoz](projects/holyiot-25008-enclosure/README.hu.md)**<br>Elfordítással záródó tok egy Bluetooth-szenzorhoz és egy gombelemhez, tojótyúkokra tervezve. A parametrikus CAD-et átalakíthatod.<br><br>`built` Az alkatrészeket kinyomtattuk és összeillesztettük. A zárt összeállítás, a vízállóság és a hámot tartó fülek nincsenek tesztelve, és tyúk még nem viselte. Vezető vagy szénszálas filamentből tilos nyomtatni.<br><br>Ez kell hozzá: 3D nyomtató, PETG, Holyiot 25008 modul, CR2032 elem, O-gyűrű, gumis hám |
+| <img src="projects/tin-can-cigarette-butt-collector/photos/tin-can-cigarette-butt-collector-600.webp" width="300" alt="A csikkgyűjtő rozsdás konzervdobozon, fekete nyomtatott tetővel és cigarettajellel, fa oszlopra szerelve a szabadban."> | **[Konzervdobozos csikkgyűjtő](projects/tin-can-cigarette-butt-collector/README.hu.md)**<br>Egy nyomtatott tető kültéri csikkgyűjtővé alakítja az üres konzervdobozt. A csikk fémbe esik, nem műanyagba.<br><br>`field-tested` Kültéri használatban a Remény Farmon. A tető éghető, ezért a csikket előbb nyomd el. Az elhasználódást nem mértük.<br><br>Ez kell hozzá: 3D nyomtató és egy megfelelő méretű konzervdoboz (egyetlen dobozon próbáltuk) |
 
 ## Miért bízhatsz az itteni leírásokban
 
@@ -36,8 +36,8 @@ A jó gazdasági eszköz gyakran egyszer készül el, egyetlen udvarban, és soh
 
 | Ezt szeretnéd | Itt kezdd |
 |---|---|
-| Megépítenél valamit | Válassz egy tervet fentről, olvasd el a korlátait, majd nyisd meg a `bom.csv` fájlját és a terv fájljait. |
-| Megosztanál egy saját eszközt | Nyiss egy [új terv issue-t](https://github.com/Remeny-Farm/open-source-farming-catalog/issues/new?template=new-design.yml). Elég hozzá a fájl, egy fotó és az egyik nyelv. JSON-t nem kell írnod, a pull requestet a lektor készíti el. |
+| Megépítenél valamit | Válassz a fenti tervek közül, olvasd el a korlátait, majd nyisd meg a `bom.csv` fájlját és a terv fájljait. |
+| Megosztanál egy saját eszközt | Nyiss egy [új terv issue-t](https://github.com/Remeny-Farm/open-source-farming-catalog/issues/new?template=new-design.yml). Add meg a fájlokat, egy fotót, a licencet és az ismert korlátokat, elég egy nyelven. JSON-t nem kell írnod, a pull requestet a lektor készíti el. Ha ismered a gitet, [küldd be te a pull requestet](SUBMITTING.md). |
 | Elmondanád, hogy sikerült az építés | Küldj [építési jelentést](https://github.com/Remeny-Farm/open-source-farming-catalog/issues/new?template=build-report.yml). A kudarc ugyanolyan hasznos, mint a siker. |
 | Javítanál egy terven | Nyiss [javítási issue-t](https://github.com/Remeny-Farm/open-source-farming-catalog/issues/new?template=fix-design.yml), vagy küldj pull requestet. |
 | Saját alkalmazásban használnád az adatokat | Olvasd a JSON-t az [`/api/v1/projects.json`](https://opensource.remeny.farm/api/v1/projects.json) címen, a [sémájával](https://opensource.remeny.farm/api/v1/project.schema.json) együtt. |
