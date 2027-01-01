@@ -6,8 +6,8 @@
     "en": "Holyiot 25008 enclosure (nRF54L15, CR2032)"
   },
   "description": {
-    "hu": "Átlátszó PETG tok a Holyiot 25008 nRF54L15 BLE modulhoz és egy CR2032 elemhez, tojótyúkok jelölőjének tervezve. Bajonettzáras kupak, támasz nélkül nyomtatható. Átalakítható parametrikus build123d forrás, gépi ellenőrzéssel és laborjegyzetekkel, a kudarcokkal együtt.",
-    "en": "Clear PETG enclosure for the Holyiot 25008 nRF54L15 BLE module and a CR2032 cell, designed as a tag for laying hens. Bayonet cap, prints without supports. Parametric build123d source you can adapt, with machine checks and lab notes that include the failures."
+    "hu": "Átlátszó PETG tok a Holyiot 25008 nRF54L15 BLE modulhoz és egy CR2032 elemhez. Bajonettzáras kupak, támasz nélkül nyomtatható. Átalakítható parametrikus build123d forrás, gépi ellenőrzéssel és laborjegyzetekkel, a kudarcokkal együtt.",
+    "en": "Clear PETG enclosure for the Holyiot 25008 nRF54L15 BLE module and a CR2032 cell. Bayonet cap, prints without supports. Parametric build123d source you can adapt, with machine checks and lab notes that include the failures."
   },
   "category": "mechanical",
   "stage": "built",
