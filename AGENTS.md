@@ -4,7 +4,7 @@ Start here for any change in this repository. English only, like [SUBMITTING.md]
 
 ## What this is
 
-The public catalogue of open farm designs behind opensource.remeny.farm (HU) and opensource.mootopia.wtf (EN). The private platform repository (Remeny-Farm/opensource.remeny.farm) mounts this repo as its `content/` git submodule, pinned to a commit, and re-exports [schema/project.ts](schema/project.ts). A daily Dependabot gitsubmodule PR in the platform bumps the pin, and merging that PR deploys. A merge here is not live until then. The platform's tests run on that PR: they pin the list of project ids and need HU and EN labels for every `topics`, `requirements` and `linkKinds` value, so a new project or enum value fails there until the platform follows ([schema/README.md](schema/README.md)).
+The public catalogue of open farm designs behind opensource.remeny.farm (HU) and opensource.mootopia.wtf (EN). The private platform repository (Remeny-Farm/opensource.remeny.farm) mounts this repo as its `content/` git submodule, pinned to a commit, and re-exports [schema/project.ts](schema/project.ts). A daily Dependabot gitsubmodule PR in the platform bumps the pin, and merging that PR deploys. A merge here is not live until then. The platform's tests run on that PR: they pin the list of project ids and need HU and EN labels for every `categories`, `topics`, `requirements` and `linkKinds` value, so a new project or enum value fails there until the platform follows ([schema/README.md](schema/README.md)).
 
 Below, `source/` means `projects/holyiot-25008-enclosure/source/`.
 

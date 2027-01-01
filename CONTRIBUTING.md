@@ -2,7 +2,7 @@
 
 Magyarul: [CONTRIBUTING.hu.md](CONTRIBUTING.hu.md)
 
-This catalogue publishes open agricultural tool designs that people can actually build. Contributions go through GitHub only: an issue form or a pull request. There is no e-mail or web-form intake, and every entry is reviewed by the maintainer before it is merged.
+This catalogue publishes open agricultural tool designs that people can actually build, and farm software they can run. Contributions go through GitHub only: an issue form or a pull request. There is no e-mail or web-form intake, and every entry is reviewed by the maintainer before it is merged.
 
 ## What you can contribute
 

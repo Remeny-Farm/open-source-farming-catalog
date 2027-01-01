@@ -6,11 +6,11 @@ import { z } from 'zod';
 
 export const schemaVersion = 2;
 export const stages = ['concept', 'prototype', 'built', 'field-tested'] as const;
-export const categories = ['mechanical', 'electronics', 'firmware', 'mixed'] as const;
+export const categories = ['mechanical', 'electronics', 'firmware', 'software', 'mixed'] as const;
 // Problem areas. Extend with a pull request; every value needs HU and EN labels on the platform.
 export const topics = ['poultry', 'livestock', 'water', 'fencing', 'soil', 'tools', 'sensors', 'energy', 'storage'] as const;
-// What a builder needs. 'none' means hand tools only.
-export const requirements = ['3d-printer', 'soldering', 'welding', 'woodworking', 'microcontroller-flashing', 'none'] as const;
+// What a builder needs. 'none' means hand tools only; 'computer' means the design runs on one.
+export const requirements = ['3d-printer', 'soldering', 'welding', 'woodworking', 'microcontroller-flashing', 'computer', 'none'] as const;
 export const linkKinds = ['printables', 'repository', 'discussion', 'mirror', 'video'] as const;
 export const fileRoles = ['source', 'export', 'documentation', 'bom', 'evidence'] as const;
 // Served files must fit Cloudflare Workers static assets (25 MiB) with margin.

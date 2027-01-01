@@ -24,6 +24,6 @@ From `project.ts`: `schemaVersion`, `stages`, `categories`, `topics`, `requireme
 
 ## Changing the contract
 
-- A new `topics`, `requirements` or `linkKinds` value needs HU and EN labels in the platform; its foundation test fails on the bump PR otherwise. The same test lists the project ids, so a new project also needs a platform change.
+- A new `categories`, `topics`, `requirements` or `linkKinds` value needs HU and EN labels in the platform; its foundation test fails on the bump PR otherwise. The same test lists the project ids, so a new project also needs a platform change.
 - Removing or renaming a key or an export, adding a required key, or narrowing an enum breaks the platform and API clients: open the platform PR first. Whether such a change bumps `schemaVersion` is the owner's call.
 - Run `npm test && npm run validate`, then update [SUBMITTING.md](../SUBMITTING.md#contract) to match.

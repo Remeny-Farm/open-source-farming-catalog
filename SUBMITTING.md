@@ -15,11 +15,11 @@ Both require a GitHub account. Nothing else is accepted.
 - Current `schemaVersion`: **2**. Unknown keys are rejected.
 - `id`: lowercase kebab-case, equal to the directory name `projects/<id>/`.
 - `title`, `description`, `limitations`, `photo.alt`: objects with non-empty `hu` and `en`.
-- `category`: `mechanical | electronics | firmware | mixed`.
+- `category`: `mechanical | electronics | firmware | software | mixed`.
 - `stage`: `concept | prototype | built | field-tested`. At `concept` and `prototype`, include both `README.hu.md` and `README.en.md` or neither. At `built` and `field-tested`, both files are required and must contain text.
 - `version`: required non-empty string, for example `0.1.0`, `rev-c` or `2026-09-23`. Build reports cite it as `projectVersion`; a release tag `<id>/<version>` must match it.
 - `topics` (at least one): `poultry | livestock | water | fencing | soil | tools | sensors | energy | storage`.
-- `requires` (at least one): `3d-printer | soldering | welding | woodworking | microcontroller-flashing | none`.
+- `requires` (at least one): `3d-printer | soldering | welding | woodworking | microcontroller-flashing | computer | none`. `computer` means the design runs on one; `none` means hand tools only.
 - `licenses` (at least one): `{ "identifier": "<SPDX id>", "path"?: "<file or directory>" }`. No `path` means the whole project.
 - `files` (optional, at least one if present): `{ "path", "sha256", "role" }` with `role` in `source | export | documentation | bom | evidence`. Paths are relative to `projects/<id>/`, must exist, must hash to `sha256`, and must be at most 20 971 520 bytes. Paths use only `a-z A-Z 0-9 _ . / -` (no spaces), with no leading `/` and no `..` segment. The website serves the listed files plus everything in `photos/` except `photos/originals/` (git-ignored; keep camera originals there).
 - `links` (optional): `{ "kind": "printables | repository | discussion | mirror | video", "url": "https://..." }`.

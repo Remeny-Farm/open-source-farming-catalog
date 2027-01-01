@@ -2,7 +2,7 @@
 
 In English: [CONTRIBUTING.md](CONTRIBUTING.md)
 
-Ez a katalógus olyan nyílt mezőgazdasági eszközterveket tesz közzé, amelyeket valóban meg lehet építeni. A hozzájárulás kizárólag GitHubon megy: issue-űrlappal vagy pull requesttel. E-mailes vagy webes űrlapos beküldés nincs, és minden bejegyzést a karbantartó lektorál, mielőtt beolvad.
+Ez a katalógus olyan nyílt mezőgazdasági eszközterveket tesz közzé, amelyeket valóban meg lehet építeni, és olyan gazdálkodói szoftvereket, amelyeket valóban lehet futtatni. A hozzájárulás kizárólag GitHubon megy: issue-űrlappal vagy pull requesttel. E-mailes vagy webes űrlapos beküldés nincs, és minden bejegyzést a karbantartó lektorál, mielőtt beolvad.
 
 ## Mivel járulhatsz hozzá
 

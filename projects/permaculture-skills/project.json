@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "id": "permaculture-skills",
+  "title": {
+    "hu": "Keyline-tervező skillek kódoló ágensekhez (permaculture-skills)",
+    "en": "Keyline design skills for coding agents (permaculture-skills)"
+  },
+  "description": {
+    "hu": "Két kísérleti skill kódoló ágenseknek (Claude Code, Codex és mások). Az egyik a terület határvonalából és egy legfeljebb 1 m-es cellaméretű terepmodellből két-három kimért keyline-sortervet készít, térképpel, valamint GPS- és térinformatikai fájlokkal. A másik kérésre számítógépes esőt ejt a kész tervekre, és összeveti, mennyi víz szivárog be.",
+    "en": "Two experimental skills for coding agents (Claude Code, Codex and others). One makes two or three measured keyline row plans from the outline of the land and a terrain model with cells of 1 m or finer, with a map and files for GPS and GIS. The other, on request, lets simulated rain fall on the finished plans and compares how much water soaks in."
+  },
+  "category": "software",
+  "stage": "prototype",
+  "version": "2027-01-01",
+  "topics": ["water", "soil"],
+  "requires": ["computer"],
+  "maintainers": [
+    { "name": "godavid", "url": "https://github.com/godavid" }
+  ],
+  "licenses": [
+    { "identifier": "MIT" },
+    { "path": "README.hu.md", "identifier": "CC-BY-SA-4.0" },
+    { "path": "README.en.md", "identifier": "CC-BY-SA-4.0" }
+  ],
+  "links": [
+    { "kind": "repository", "url": "https://github.com/godavid/permaculture-skills" }
+  ],
+  "limitations": {
+    "hu": "Kísérleti: terepi kitűzése nincs dokumentálva, és nincs igazolva, hogy jobb egy jó tervező kézzel rajzolt tervénél. A keyline-művelés talajnedvességre és termésre gyakorolt hatására a felhasznált források nem adnak kontrollált mérést. Ásás vagy ültetés előtt minden szintet ellenőrizz a helyszínen, a közművek és az engedélyek tisztázása a te dolgod; először egy sorcsoportot próbálj ki. Az esőszimuláció nem alkalmas gát, áteresz vagy árapasztó méretezésére, sem árvíz- vagy erózióvédelmi döntésre. Magyarországra a projekt csak 5 m-es országos terepmodellt talált: abból csak vázlat készül, sorokhoz saját drónos vagy lézeres felmérés kell. Letöltött terepadatnál a szolgáltató megkapja a terület befoglaló téglalapját.",
+    "en": "Experimental: no field stake-out is documented, and it is not shown to be better than what a good designer draws by hand. The sources used give no controlled measurements of the effect of keyline work on soil water or yield. Check every level on site before you dig or plant; buried utilities and permits are yours to check; try one group of rows first. The rain simulation must not be used to size a dam, culvert or spillway, or to judge flood or erosion safety. For Hungary the project found only a 5 m national terrain model: that gives a sketch only, and rows need your own drone or lidar survey. When terrain is downloaded, the provider receives the rectangle around the land."
+  }
+}
