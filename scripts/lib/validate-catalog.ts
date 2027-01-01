@@ -159,24 +159,35 @@ async function checkBom(base: string, fail: Fail): Promise<void> {
   let text: string;
   try { text = await readFile(join(base, 'bom.csv'), 'utf8'); } catch { return; }
   let records: string[][];
+  let goodRows = 0;
   try {
-    records = parse(text, { skip_empty_lines: true, relax_column_count: true });
+    records = parse(text, {
+      bom: true, // Excel's "CSV UTF-8" starts with a byte order mark
+      record_delimiter: ['\r\n', '\n'],
+      skip_empty_lines: true,
+      relax_column_count: true,
+      on_record: (cells: string[]) => {
+        if (cells.length === 1 && !cells[0].trim()) return null; // a line of spaces
+        goodRows++;
+        return cells;
+      },
+    });
   } catch (error) {
-    const problem = error as { code?: unknown; lines?: unknown };
-    const line = typeof problem.lines === 'number' ? ` near line ${problem.lines}` : '';
+    // The parser's own line number is where it stopped, which can be far below an unclosed quote.
+    const problem = error as { code?: unknown };
     const code = typeof problem.code === 'string' ? problem.code : 'malformed CSV';
-    fail(`bom.csv: invalid CSV${line} (${code})`);
+    fail(`bom.csv row ${goodRows + 1}: invalid CSV (${code})`);
     return;
   }
-  if (!records.length || records[0].join(',') !== bomHeader) { fail(`bom.csv: header must be "${bomHeader}"`); return; }
   const columns = bomHeader.split(',').length;
+  if (records[0]?.length !== columns || records[0].join(',') !== bomHeader) { fail(`bom.csv: header must be "${bomHeader}"`); return; }
   for (const [i, cells] of records.slice(1).entries()) {
     const row = i + 2;
     if (cells.some(cell => /[\r\n]/.test(cell))) {
       fail(`bom.csv row ${row}: fields must not contain line breaks`);
       continue;
     }
-    if (cells.length !== columns) { fail(`bom.csv row ${i + 2}: ${cells.length} columns, expected ${columns}`); continue; }
+    if (cells.length !== columns) { fail(`bom.csv row ${row}: ${cells.length} columns, expected ${columns}`); continue; }
     const [ref, qty, itemHu, itemEn, source] = cells;
     if (!ref.trim() || !qty.trim() || !itemHu.trim() || !itemEn.trim()) fail(`bom.csv row ${row}: ref, qty, item_hu and item_en are required`);
     await checkBomSource(base, row, source, fail);

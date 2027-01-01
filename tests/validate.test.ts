@@ -253,15 +253,37 @@ test('validateCatalog parses quoted commas, doubled quotes, and blank lines in b
     join(dir, 'bom.csv'),
     `${bomHeader}\n\nr1,1,hu,"gear, hand-operated",https://example.com/part,"has ""quote"""\n\n`,
   );
-  const res = await validateCatalog(root);
+  let res = await validateCatalog(root);
   assert.equal(res.errors.length, 0);
+
+  await writeFile(join(dir, 'bom.csv'), `${bomHeader}\nr1,1,hu,en,"gear, ""small"".stl",note\n`);
+  res = await validateCatalog(root);
+  assert.deepEqual(res.errors, ['sample-latch: bom.csv row 2: source "gear, "small".stl" does not exist inside projects/<id>/']);
+}));
+
+test('validateCatalog accepts a byte order mark, mixed line endings, and lines of spaces in bom.csv', () => withCatalog(async root => {
+  const dir = await setupProject(root);
+  await writeFile(join(dir, 'bom.csv'), `\uFEFF${bomHeader}\nr1,1,hu,en,,note\r\n   \r\nr2,1,hu,en,,note\n  \n`);
+  let res = await validateCatalog(root);
+  assert.deepEqual(res.errors, []);
+
+  await writeFile(join(dir, 'bom.csv'), `${bomHeader}\r\n   \nr1,1,hu,en,,note\n,,,,,\n`);
+  res = await validateCatalog(root);
+  assert.deepEqual(res.errors, ['sample-latch: bom.csv row 3: ref, qty, item_hu and item_en are required']);
+}));
+
+test('validateCatalog rejects a bom.csv header with merged cells', () => withCatalog(async root => {
+  const dir = await setupProject(root);
+  await writeFile(join(dir, 'bom.csv'), `${bomHeader.replace('ref,qty', '"ref,qty"')}\nr1,1,hu,en,,note\n`);
+  const res = await validateCatalog(root);
+  assert.ok(res.errors.some(e => e.includes('header must be')));
 }));
 
 test('validateCatalog rejects unterminated CSV quotes with a sanitized location', () => withCatalog(async root => {
   const dir = await setupProject(root);
-  await writeFile(join(dir, 'bom.csv'), `${bomHeader}\nr1,1,hu,"unfinished,en,https://example.com/part,note\n`);
+  await writeFile(join(dir, 'bom.csv'), `${bomHeader}\n   \nr1,1,hu,en,,note\nr2,1,hu,"unfinished,en,,note\nr3,1,hu,en,,note\nr4,1,hu,en,,note\n`);
   const res = await validateCatalog(root);
-  assert.ok(res.errors.some(e => e.includes('bom.csv: invalid CSV near line 2')));
+  assert.ok(res.errors.some(e => e.includes('bom.csv row 3: invalid CSV (CSV_QUOTE_NOT_CLOSED)')));
   assert.ok(!res.errors.some(e => e.includes('unfinished')));
 }));
 
