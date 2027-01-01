@@ -22,10 +22,10 @@ A [permaculture-skills](https://github.com/godavid/permaculture-skills) két ski
 
 ## Használat
 
-1. Telepítsd a skilleket: `npx skills add godavid/permaculture-skills`.
+1. Telepítsd a skilleket: `npx skills add godavid/permaculture-skills`. A parancs a tároló legfrissebb állapotát telepíti, amely újabb lehet az itt leírt változatnál.
 2. Kérd meg az ágensedet, bármilyen nyelven: „Készíts keyline-tervet a földemre”, és add meg a határvonalat.
 3. Válaszolj a kérdéseire: mire használod a területet, mi a legszélesebb gép, és mit kell szabadon hagyni.
-4. Nézd át a térképet és a „Check these” (ellenőrizendő) listáját. A piros szakaszok túl meredekek, vagy völgy felé vezetik a vizet: ott ne lazíts.
+4. Nézd át a térképet és a „Check these” (ellenőrizendő) listáját. A piros szakaszok túl meredekek, vagy völgy felé vezetik a vizet: ott ne lazítsd a talajt.
 5. Ellenőrizd a szinteket a helyszínen, majd először egy sorcsoportot próbálj ki.
 
 ## Mire figyelj

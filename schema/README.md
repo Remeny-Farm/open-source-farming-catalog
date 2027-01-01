@@ -8,7 +8,7 @@ The project and build-report contracts, in Zod 4. Project schema version 2 (`sch
 ## Consumers
 
 - Here: `scripts/hash.mjs` (`fileRoles`), `scripts/lib/validate-catalog.ts` (`projectSchema`, `maxFileBytes`, `Project`, `Photo`, `buildSchema`, `buildFilePattern`), and `tests/` through it.
-- The private platform Remeny-Farm/opensource.remeny.farm mounts this repo as its `content/` submodule and re-exports `project.ts` unchanged (`src/lib/projects.ts`: `export * from '../../content/schema/project.ts'`). It uses `stages`, `validateProjects`, `schemaVersion`, `projectJsonSchema` (served as `/api/v1/project.schema.json`), and in its tests `projectSchema`, `topics`, `requirements` and `linkKinds`. Its build is an Astro server bundle for Cloudflare Workers, and it resolves `zod` from its own dependencies.
+- The private platform Remeny-Farm/opensource.remeny.farm mounts this repo as its `content/` submodule and re-exports `project.ts` unchanged (`src/lib/projects.ts`: `export * from '../../content/schema/project.ts'`). It uses `stages`, `validateProjects`, `schemaVersion`, `projectJsonSchema` (served as `/api/v1/project.schema.json`), and in its tests `projectSchema`, `stages`, `categories`, `topics`, `requirements` and `linkKinds`. Its build is an Astro server bundle for Cloudflare Workers, and it resolves `zod` from its own dependencies.
 
 A green `validate` check here does not prove the platform still builds: a break shows up only on the platform's content bump PR.
 

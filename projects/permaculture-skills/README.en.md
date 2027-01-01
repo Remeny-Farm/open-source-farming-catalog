@@ -22,7 +22,7 @@
 
 ## Using it
 
-1. Install the skills: `npx skills add godavid/permaculture-skills`.
+1. Install the skills: `npx skills add godavid/permaculture-skills`. The command installs the latest state of the repository, which may be newer than the version described here.
 2. Ask your agent, in any language: "Make a keyline plan for my land", and give it the outline.
 3. Answer its questions about the use, the widest machine, and what must stay clear.
 4. Read the map and its "Check these" list. Red stretches are too steep or lead water towards a valley: do not rip there.
