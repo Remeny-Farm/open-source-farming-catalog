@@ -20,7 +20,9 @@
   "licenses": [
     { "identifier": "MIT" },
     { "path": "README.hu.md", "identifier": "CC-BY-SA-4.0" },
-    { "path": "README.en.md", "identifier": "CC-BY-SA-4.0" }
+    { "path": "README.en.md", "identifier": "CC-BY-SA-4.0" },
+    { "path": "CHANGELOG.md", "identifier": "CC-BY-SA-4.0" },
+    { "path": "project.json", "identifier": "CC-BY-SA-4.0" }
   ],
   "links": [
     { "kind": "repository", "url": "https://github.com/godavid/permaculture-skills" }
