@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 2,
+  "id": "openpasture",
+  "title": {
+    "hu": "openpasture és OpenCollar: nyílt virtuális kerítés",
+    "en": "openpasture and OpenCollar: open virtual fencing"
+  },
+  "description": {
+    "hu": "Szakaszos legeltetés virtuális kerítéssel, nyílt forráskóddal. Az openpasture szoftver térképen mutatja a szakaszokat és a gulyát, és javaslatot tesz a következő legelőváltásra. Az OpenCollar a hozzá készülő nyakörv, nyílt hardverrel és firmware-rel. A szoftver szimulált gulyával már kipróbálható, a nyakörv még fejlesztés alatt áll.",
+    "en": "Rotational grazing with a virtual fence, in the open. The openpasture software shows paddocks and the herd on a map and proposes the next move. OpenCollar is the collar being built for it, with open hardware and firmware. You can try the software with a simulated herd today; the collar is still in development."
+  },
+  "category": "mixed",
+  "stage": "prototype",
+  "version": "2027-01-01",
+  "topics": ["livestock", "fencing", "sensors"],
+  "requires": ["3d-printer", "soldering", "microcontroller-flashing"],
+  "maintainers": [
+    { "name": "Cody Menefee (openpasture)", "url": "https://openpasture.dev" }
+  ],
+  "licenses": [
+    { "identifier": "AGPL-3.0-only" },
+    { "identifier": "Apache-2.0" },
+    { "identifier": "CERN-OHL-W-2.0" },
+    { "identifier": "CC-BY-4.0" }
+  ],
+  "links": [
+    { "kind": "repository", "url": "https://github.com/open-pasture" }
+  ],
+  "limitations": {
+    "hu": "Működő nyakörv még nem készült, ezért állatra ne tegyél ilyet. Az akkumulátor és a töltés nincs jóváhagyva, és a pánt nem old ki, ha az állat beakad. A szoftver eddig csak szimulált nyakörvekkel futott. Külső projekt: a fájljai a saját repóiban vannak, ez a katalógus nem ellenőrzi őket.",
+    "en": "No working collar has been built yet, so do not put one on an animal. The battery and its charging are not approved, and the strap does not release if it snags. The software has only run with simulated collars so far. Third-party project: its files live in its own repositories and are not checked by this catalogue."
+  }
+}

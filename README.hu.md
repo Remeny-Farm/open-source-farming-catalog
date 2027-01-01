@@ -25,6 +25,14 @@ A jó gazdasági eszköz gyakran egyszer készül el, egyetlen udvaron, és soha
 | <img src="projects/tin-can-cigarette-butt-collector/photos/tin-can-cigarette-butt-collector-600.webp" width="300" alt="A csikkgyűjtő rozsdás konzervdobozon, fekete nyomtatott tetővel és cigarettajellel, fa oszlopra szerelve a szabadban."> | **[Konzervdobozos csikkgyűjtő](projects/tin-can-cigarette-butt-collector/README.hu.md)**<br>Egy nyomtatott tető kültéri csikkgyűjtővé alakítja az üres konzervdobozt. A csikk fémbe esik, nem műanyagba.<br><br>`field-tested` Kültéri használatban a Remény Farmon. A tető éghető, ezért a csikket előbb nyomd el. Az elhasználódást nem mértük.<br><br>Ez kell hozzá: 3D nyomtató és egy megfelelő méretű konzervdoboz (egyetlen dobozon próbáltuk) |
 | Szoftver, nincs fotó | **[Keyline-tervező skillek kódoló ágensekhez](projects/permaculture-skills/README.hu.md)**<br>A területed határvonalából és egy részletes terepmodellből kimért keyline-sorterveket készít, térképpel, valamint GPS- és térinformatikai fájlokkal.<br><br>`prototype` Kísérleti. Terepi kitűzése nincs dokumentálva. Ásás vagy ültetés előtt minden szintet ellenőrizz a helyszínen.<br><br>Ez kell hozzá: linuxos vagy macOS-es számítógép, kódoló ágens és egy legfeljebb 1 m-es cellaméretű terepmodell |
 
+## Még fejlesztés alatt
+
+Kész eszközként még nem építhető meg, de követheted, kipróbálhatod vagy segíthetsz benne.
+
+| Projekt | Mi lesz belőle |
+|---|---|
+| **[openpasture és OpenCollar](projects/openpasture/README.hu.md)**<br>az [openpasture.dev](https://openpasture.dev) projektje | Nyílt virtuális kerítés szakaszos legeltetéshez: szoftver, amely javaslatot tesz a következő legelőváltásra, és egy nyílt hardverű nyakörv.<br><br>`prototype` Működő nyakörv még nincs, ezért állatra soha ne tegyél ilyet. A szoftver eddig csak szimulált nyakörvekkel futott.<br><br>Ma ezt teheted: kipróbálod a szoftvert szimulált gulyával, vagy próbaként kinyomtatod a nyakörvház egyik sarkát |
+
 ## Miért bízhatsz az itteni leírásokban
 
 - **A korlátokat előre látod.** Minden terv feltünteti az állapotát (`concept`, `prototype`, `built`, `field-tested`) és azt, ami nincs tesztelve. Semmit nem szépítünk.

@@ -25,6 +25,14 @@ Good farm tools are often built once, in one yard, and never written down. This 
 | <img src="projects/tin-can-cigarette-butt-collector/photos/tin-can-cigarette-butt-collector-600.webp" width="300" alt="The collector on a rusty tin can, with the black printed lid and cigarette symbol, mounted on a wooden post outdoors."> | **[Tin can cigarette butt collector](projects/tin-can-cigarette-butt-collector/README.en.md)**<br>A printed lid turns an empty can into an outdoor butt bin. Butts land in metal, not plastic.<br><br>`field-tested` In outdoor use at Remény Farm. The lid is flammable, so put butts out first. Wear has not been measured.<br><br>You need: 3D printer, a tin can that fits (tried on one can only) |
 | Software, no photo | **[Keyline design skills for coding agents](projects/permaculture-skills/README.en.md)**<br>Turn the outline of your land and a detailed terrain model into measured keyline row plans, with a map and files for GPS and GIS.<br><br>`prototype` Experimental. No field stake-out is documented. Check every level on site before you dig or plant.<br><br>You need: a Linux or macOS computer, a coding agent, and a terrain model with cells of 1 m or finer |
 
+## Still in development
+
+Not ready to build as a working tool, but you can follow it, try it or help.
+
+| Project | What it will be |
+|---|---|
+| **[openpasture and OpenCollar](projects/openpasture/README.en.md)**<br>by [openpasture.dev](https://openpasture.dev) | Open virtual fencing for rotational grazing: software that proposes the next move, and a collar with open hardware.<br><br>`prototype` No working collar exists yet, so never put one on an animal. The software has only run with simulated collars.<br><br>Today you can: try the software with a simulated herd, or test-print one corner of the collar case |
+
 ## Why you can trust a page here
 
 - **You see the limits first.** Every design states its stage (`concept`, `prototype`, `built`, `field-tested`) and what has not been tested. Nothing is embellished.
