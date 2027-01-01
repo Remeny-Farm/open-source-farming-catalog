@@ -95,6 +95,25 @@ test('webpDimensions returns undefined for invalid buffers', () => {
   assert.equal(webpDimensions(badVp8l), undefined);
 });
 
+test('validateCatalog rejects non-WebP and truncated data with a .webp extension', () => withCatalog(async root => {
+  const dir = await setupProject(root, 'sample-latch', baseProject({
+    photo: { src: 'photos/latch-1200.webp', width: 1200, height: 900, alt: { hu: 'A', en: 'A' } },
+  }));
+  await mkdir(join(dir, 'photos'), { recursive: true });
+
+  for (const invalid of [
+    Buffer.from('not a WebP image'),
+    Buffer.from('RIFF\x1a\x00\x00\x00WEBPVP8X'),
+  ]) {
+    await writeFile(join(dir, 'photos', 'latch-1200.webp'), invalid);
+    const { errors } = await validateCatalog(root);
+    assert.ok(
+      errors.some(error => error.includes('latch-1200.webp is missing or not a WebP file')),
+      errors.join('\n'),
+    );
+  }
+}));
+
 test('validateCatalog succeeds on a valid project', () => withCatalog(async root => {
   await setupProject(root);
   const { projects, errors } = await validateCatalog(root);
