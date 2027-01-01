@@ -1,7 +1,7 @@
-# Hen Tag Enclosure
+# Holyiot 25008 Enclosure
 
-Parametric, 3D-printed enclosure for the Remeny Farm hen tag: a small
-BLE activity tag worn by free-range laying hens under the farm's hen-patron
+Parametric, 3D-printed enclosure for the Holyiot 25008 board: a small
+BLE activity sensor worn by free-range laying hens under the farm's hen-patron
 program. This tree (`projects/holyiot-25008-enclosure/source/` in the Open
 Source Farming catalogue, imported on 2026-09-26 with full history from the
 archived `Remeny-Farm/hen-tag-enclosure`) holds the mechanical design only — the parametric

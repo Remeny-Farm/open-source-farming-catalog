@@ -1,6 +1,6 @@
 # Enclosure CAD
 
-Parametric source for the hen tag enclosure. Solid B-rep modelling via
+Parametric source for the Holyiot 25008 enclosure. Solid B-rep modelling via
 [build123d](https://build123d.readthedocs.io/) on the OCCT kernel, so the output
 is real CAD geometry with true fillets and helical sweeps, exported as **STEP as well
 as STL** — the model stays editable in FreeCAD or any other CAD tool rather than

@@ -58,7 +58,7 @@ Every path in a `project.json` `files` list carries its sha256, and `npm run val
 ## Vocabulary
 
 - catalogue: this repo. platform: the private Remeny-Farm/opensource.remeny.farm. sites: opensource.remeny.farm (HU), opensource.mootopia.wtf (EN).
-- `holyiot-25008-enclosure` = "Hen Tag Enclosure" = the archived Remeny-Farm/hen-tag-enclosure, imported under `source/`. Holyiot 25008 is the BLE module inside it.
+- `holyiot-25008-enclosure` = "Holyiot 25008 enclosure" = the archived Remeny-Farm/hen-tag-enclosure, imported under `source/`. Holyiot 25008 is the BLE module inside it. Public text never calls it a "hen tag" (owner decision 2026-09-23); `hen_tag` stays in file names, code and dated records.
 - Revision A/B/C/D: geometry revisions in DESIGN.md and the lab notes. `"version": "rev-d"` in `project.json` is the release label: the current geometry is revision D (owner decision 2026-12-06, [issue #11](https://github.com/Remeny-Farm/open-source-farming-catalog/issues/11)).
 - chirp: the farm app monorepo (`@chirpcoop/*` packages). Tyutyu: its mobile app. patron: a person who sponsors a hen and designs its cap. Golden Grain: the app currency.
 - stage: `concept | prototype | built | field-tested`. UNVERIFIED: not physically confirmed.

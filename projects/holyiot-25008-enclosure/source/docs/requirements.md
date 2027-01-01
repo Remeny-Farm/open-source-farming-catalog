@@ -1,7 +1,7 @@
-# Hen Tag Physical Enclosure & Ingress Protection
+# Holyiot 25008 Enclosure & Ingress Protection
 
 ## Purpose & Status
-This document specifies the mechanical design criteria, material selection, sealing mechanisms, and PCB coating procedures for the active hen tag enclosure.
+This document specifies the mechanical design criteria, material selection, sealing mechanisms, and PCB coating procedures for the Holyiot 25008 enclosure.
 - **Status**: Revision D (bayonet closure, introduced in revision C). Parametric CAD generated and
   machine-verified (40 checks in `../cad/verify.py`). **Revision A was printed
   and fitted on a Bambu Lab P1S; its thread mated on that pair, but later caps
