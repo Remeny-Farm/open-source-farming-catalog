@@ -2,7 +2,7 @@
 
 A virtual fence keeps cattle inside a boundary drawn on a map, with a collar instead of wire. [openpasture](https://openpasture.dev) is building both halves in the open:
 
-- **openpasture**, the software: a map of paddocks and the herd, grazing records, and a proposal for the next move. You approve each move, or let moves apply on a timer or at once. It runs on your own computer or server.
+- **openpasture**, the software: a map of paddocks and the herd, grazing records, and a proposal for the next move. You approve each move, or let moves apply on a timer or at once. It runs on your own machine: a macOS app, or a server on Linux or macOS. There is no Windows version.
 - **OpenCollar**, the collar: case, electronics, firmware and a published protocol that other software can use too.
 
 This is a third-party project, started and maintained by Cody Menefee. This entry describes its published state on 2027-01-01 and links to it; no file is copied here. The project moves fast, so check its [build log](https://openpasture.dev/notes) for the current state.
@@ -10,7 +10,7 @@ This is a third-party project, started and maintained by Cody Menefee. This entr
 ## State
 
 - **Prototype.** No working collar has been built. Do not put one on an animal.
-- The case parts of the first research collars are printed, but no case is assembled. The carrier board has not been ordered or tested.
+- The hard case parts of the first research collar and the pods of the second are printed, but no case is assembled. The soak, drop and freeze tests are still to do. The carrier board has not been ordered or tested.
 - The battery and its charging are not approved for the collar, and the strap has no breakaway.
 - The five research collars being built now are meant to track cattle inside an existing fence. They give no sound, vibration or shock.
 - The software has only run with simulated collars, not with animals.
@@ -26,8 +26,8 @@ This is a third-party project, started and maintained by Cody Menefee. This entr
 
 ## What you can do today
 
-1. Try the software with a simulated herd. The [openpasture README](https://github.com/open-pasture/openpasture#try-it-with-simulated-collars) gives the steps; you need no collar.
-2. Print one corner of the collar case and report whether it closes. It takes under 18 g of ASA and about an hour; the [OpenCollar README](https://github.com/open-pasture/opencollar#help-us-test-it) links the files.
+1. Try the software with a simulated herd. The [download page](https://openpasture.dev/download) gives the steps; you need no collar.
+2. Print one corner of the collar case and report whether it closes. You need an enclosed 3D printer vented outdoors, because ASA gives off fumes, plus under 18 g of ASA, an M3 × 16 screw, a thin M3 square nut and about an hour. The [jobs page](https://openpasture.dev/involved) links the files.
 3. Keep any collar you build on the bench. The project prices the parts for one prototype at about $620 (December 2026, before shipping and tax).
 
 ## Licence

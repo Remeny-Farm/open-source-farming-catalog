@@ -31,7 +31,7 @@ Kész eszközként még nem építhető meg, de követheted, kipróbálhatod vag
 
 | Projekt | Mi lesz belőle |
 |---|---|
-| **[openpasture és OpenCollar](projects/openpasture/README.hu.md)**<br>az [openpasture.dev](https://openpasture.dev) projektje | Nyílt virtuális kerítés szakaszos legeltetéshez: szoftver, amely javaslatot tesz a következő legelőváltásra, és egy nyílt hardverű nyakörv.<br><br>`prototype` Működő nyakörv még nincs, ezért állatra soha ne tegyél ilyet. A szoftver eddig csak szimulált nyakörvekkel futott.<br><br>Ma ezt teheted: kipróbálod a szoftvert szimulált gulyával, vagy próbaként kinyomtatod a nyakörvház egyik sarkát |
+| **[openpasture és OpenCollar](projects/openpasture/README.hu.md)**<br>az [openpasture.dev](https://openpasture.dev) projektje | Nyílt virtuális kerítés szakaszos legeltetéshez: szoftver, amely javaslatot tesz a következő legelőváltásra, és egy nyílt hardverű nyakörv.<br><br>`prototype` Működő nyakörv még nincs, ezért állatra soha ne tegyél ilyet. A szoftver eddig csak szimulált nyakörvekkel futott.<br><br>Ma ezt teheted: kipróbálod a szoftvert szimulált gulyával, vagy próbaként kinyomtatod ASA-ból a nyakörvház egyik sarkát (zárt, a szabadba szellőztetett nyomtatóval) |
 
 ## Miért bízhatsz az itteni leírásokban
 

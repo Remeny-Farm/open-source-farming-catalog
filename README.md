@@ -31,7 +31,7 @@ Not ready to build as a working tool, but you can follow it, try it or help.
 
 | Project | What it will be |
 |---|---|
-| **[openpasture and OpenCollar](projects/openpasture/README.en.md)**<br>by [openpasture.dev](https://openpasture.dev) | Open virtual fencing for rotational grazing: software that proposes the next move, and a collar with open hardware.<br><br>`prototype` No working collar exists yet, so never put one on an animal. The software has only run with simulated collars.<br><br>Today you can: try the software with a simulated herd, or test-print one corner of the collar case |
+| **[openpasture and OpenCollar](projects/openpasture/README.en.md)**<br>by [openpasture.dev](https://openpasture.dev) | Open virtual fencing for rotational grazing: software that proposes the next move, and a collar with open hardware.<br><br>`prototype` No working collar exists yet, so never put one on an animal. The software has only run with simulated collars.<br><br>Today you can: try the software with a simulated herd, or test-print one corner of the collar case in ASA (enclosed printer, vented outdoors) |
 
 ## Why you can trust a page here
 

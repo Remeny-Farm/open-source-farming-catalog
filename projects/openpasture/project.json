@@ -13,7 +13,7 @@
   "stage": "prototype",
   "version": "2027-01-01",
   "topics": ["livestock", "fencing", "sensors"],
-  "requires": ["3d-printer", "soldering", "microcontroller-flashing"],
+  "requires": ["3d-printer", "soldering", "microcontroller-flashing", "computer"],
   "maintainers": [
     { "name": "Cody Menefee (openpasture)", "url": "https://openpasture.dev" }
   ],
