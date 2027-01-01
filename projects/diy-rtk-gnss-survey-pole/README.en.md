@@ -1,5 +1,7 @@
 # DIY RTK GNSS survey pole
 
+![The maintainer holds the roughly 2 m wooden pole upright on a dry, hilly pasture; the antenna is at the top, the phone and the receiver box halfway down.](photos/diy-rtk-gnss-survey-pole-1200.webp)
+
 A field survey tool capable of centimetre-level positioning for roughly €250. I put it together for my thesis because a ready-made RTK receiver costs several times as much, which was out of reach on a student budget. It is built around a commercial ArduSimple simpleRTK2B kit (u-blox ZED-F9P receiver and dual-band antenna), plus a wooden pole, a waterproof electrical box and an Android phone running SW Maps. Corrections come from the free Centipede network over the internet via NTRIP, so no base station of your own is needed.
 
 I used it to survey ground control points (GCPs) for a drone survey. The same setup works for staking out and recording fence lines, wells, pipes or the key points of a keyline design.
@@ -29,6 +31,12 @@ The full list is in `bom.csv`. In short:
 The €250 figure is what I paid in 2026, excluding the phone.
 
 ## Building it
+
+<p>
+<img src="photos/diy-rtk-gnss-survey-pole-receiver-600.webp" width="32%" alt="The middle of the pole: the phone running SW Maps at the top, the magnetic spirit level below it and the black box holding the receiver at the bottom, with pasture behind.">
+<img src="photos/diy-rtk-gnss-survey-pole-antenna-600.webp" width="32%" alt="The top of the wooden pole against a blue sky: the black GNSS antenna sits on a plate fixed to the end of the pole.">
+<img src="photos/diy-rtk-gnss-survey-pole-gcp-600.webp" width="32%" alt="The foot of the pole at the centre of a cardboard target marked with arrows, laid in the grass over the control point.">
+</p>
 
 1. Fix the mounting plate to the top of the pole and place the antenna on it, facing the sky with nothing covering it.
 2. Put the receiver board in the waterproof box. Route the antenna and USB cables so the box still closes.

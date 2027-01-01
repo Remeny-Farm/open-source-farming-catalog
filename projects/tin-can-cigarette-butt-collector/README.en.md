@@ -1,5 +1,7 @@
 # Tin can cigarette butt collector
 
+![The collector on a rusty tin can, with the black printed lid and cigarette symbol, mounted on a wooden post outdoors.](photos/tin-can-cigarette-butt-collector-1200.webp)
+
 A 3D-printed lid that turns an ordinary tin can into an outdoor cigarette butt bin. The lid sits on the open can; butts drop through the opening into the metal can, so embers meet metal rather than plastic. The built example is mounted on a wooden post at Remény Farm.
 
 ## State

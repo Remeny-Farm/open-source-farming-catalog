@@ -1,5 +1,7 @@
 # Holyiot 25008 tok (nRF54L15, CR2032)
 
+![A nyitott tok: a fekete alsó részben a kék Holyiot 25008 panel, mellette az átlátszó kupak, fa asztalon.](photos/holyiot-25008-enclosure-1200.webp)
+
 Kétrészes, átlátszó PETG tok a Holyiot 25008 BLE modulhoz (Nordic nRF54L15, ST LIS2DH12) és egy CR2032 gombelemhez. Ez a Remény Farm tyúkjelölő (hen tag) mechanikai háza: a szabadtartású tojótyúkok gumis, nyolcas hámmal viselik, a hám a tok oldalsó füleiben fut. Az elektronika és a firmware nem része ennek a projektnek.
 
 ## Állapot

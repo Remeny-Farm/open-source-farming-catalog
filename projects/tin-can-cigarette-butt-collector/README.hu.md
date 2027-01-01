@@ -1,5 +1,7 @@
 # Konzervdobozos csikkgyűjtő
 
+![A csikkgyűjtő rozsdás konzervdobozon, fekete nyomtatott tetővel és cigarettajellel, fa oszlopra szerelve a szabadban.](photos/tin-can-cigarette-butt-collector-1200.webp)
+
 3D nyomtatott tető, amely egy közönséges konzervdobozt kültéri csikkgyűjtővé alakít. A tető a nyitott dobozon ül; a csikk a nyíláson át a fém dobozba esik, így a parázs fémmel találkozik, nem műanyaggal. A megépített példány a Remény Farmon egy fa oszlopra van szerelve.
 
 ## Állapot

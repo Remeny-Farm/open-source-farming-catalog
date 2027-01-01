@@ -1,5 +1,7 @@
 # Saját összeállítású RTK GNSS mérőrúd
 
+![A szerző függőlegesen tartja a kb. 2 méteres farudat egy száraz, dombos legelőn; a rúd tetején az antenna, középen a telefon és a vevő doboza.](photos/diy-rtk-gnss-survey-pole-1200.webp)
+
 Centiméteres pontosságra képes terepi mérőeszköz, amely nagyjából 250 euróból kijön. A szakdolgozatomhoz raktam össze, mert egy kész RTK-vevő ára ennek többszöröse, és diákként nem tudtam volna kifizetni. Az alapja egy kereskedelmi ArduSimple simpleRTK2B készlet (u-blox ZED-F9P vevő és kétsávos antenna). Ehhez jön egy farúd, egy vízálló villanyszerelési doboz és egy Android-telefon az SW Maps alkalmazással. A korrekciót az ingyenes Centipede hálózat adja interneten, NTRIP-en keresztül, így saját bázisállomás nem kell.
 
 Drónos felmérés illesztőpontjainak (GCP) bemérésére használtam, de ugyanígy alkalmas kerítésnyomvonal, kút, vezeték vagy egy keyline-terv kulcspontjainak kitűzésére és rögzítésére is.
@@ -29,6 +31,12 @@ A teljes lista a `bom.csv` fájlban van. A lényeg:
 A 250 eurós összeg a saját beszerzésemre vonatkozik (2026), a telefon nélkül.
 
 ## Összeállítás
+
+<p>
+<img src="photos/diy-rtk-gnss-survey-pole-receiver-600.webp" width="32%" alt="A rúd középső része: felül az SW Mapset futtató telefon, alatta a mágneses vízmérték, legalul a vevőt rejtő fekete doboz, a háttérben legelő.">
+<img src="photos/diy-rtk-gnss-survey-pole-antenna-600.webp" width="32%" alt="A farúd teteje kék ég előtt: a rúd végére rögzített lapon ül a fekete GNSS-antenna.">
+<img src="photos/diy-rtk-gnss-survey-pole-gcp-600.webp" width="32%" alt="A rúd alsó vége egy fűbe fektetett, nyilakkal megjelölt kartonlap közepén, az illesztőpont fölött.">
+</p>
 
 1. Rögzítsd a szerelőlapot a farúd tetejére, és tedd rá az antennát úgy, hogy az ég felé nézzen, és semmi ne takarja.
 2. Tedd a vevőpanelt a vízálló dobozba. Az antenna- és az USB-kábelt úgy vezesd ki, hogy a doboz zárható maradjon.

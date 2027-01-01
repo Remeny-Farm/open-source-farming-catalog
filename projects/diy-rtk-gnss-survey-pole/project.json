@@ -6,8 +6,8 @@
     "en": "DIY RTK GNSS survey pole (simpleRTK2B, ZED-F9P)"
   },
   "description": {
-    "hu": "Kb. 250 eurós RTK mérőeszköz kereskedelmi simpleRTK2B készletből (u-blox ZED-F9P), farúdon, Android-telefonnal és SW Mapsszel. A korrekciót az ingyenes Centipede hálózat adja NTRIP-en, saját bázis nélkül. Drónos felmérés illesztőpontjainak bemérésére használtuk.",
-    "en": "An RTK survey tool for about €250, built from a commercial simpleRTK2B kit (u-blox ZED-F9P) on a wooden pole, with an Android phone running SW Maps. Corrections come from the free Centipede network over NTRIP, with no base station of your own. Used to survey ground control points for a drone survey."
+    "hu": "RTK GNSS mérőrúd kb. 250 euróból; egy kész RTK-vevő ennek többszörösébe kerül. Kereskedelmi simpleRTK2B készlet (u-blox ZED-F9P), farúd és Android-telefon SW Mapsszel. A korrekciót az ingyenes Centipede hálózat adja NTRIP-en, saját bázis nélkül. Drónos felmérés illesztőpontjainak bemérésére használtuk.",
+    "en": "An RTK GNSS survey pole for about €250; a ready-made RTK receiver costs several times as much. A commercial simpleRTK2B kit (u-blox ZED-F9P), a wooden pole and an Android phone running SW Maps. Corrections come from the free Centipede network over NTRIP, with no base station of your own. Used to survey ground control points for a drone survey."
   },
   "category": "electronics",
   "stage": "field-tested",
